@@ -83,7 +83,7 @@ export const Route = createFileRoute("/artiste/$slug")({
     <div className="p-6 text-center text-sm text-muted-foreground">Profil introuvable.</div>
   ),
   errorComponent: ({ error }) => (
-    <div className="p-6 text-center text-sm text-muted-foreground">{error.message}</div>
+    <div className="p-6 text-center text-sm text-muted-foreground">{(error as Error).message}</div>
   ),
 });
 
