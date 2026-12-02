@@ -189,6 +189,13 @@ export function PlayerProvider({ children }: { children: ReactNode }) {
     if (q) setQueue(q);
     else if (queue.length === 0) setQueue([track]);
     setCurrent(track);
+    const isTrackPage =
+      typeof window !== "undefined" &&
+      (window.location.pathname.startsWith("/titre/") || window.location.pathname.startsWith("/track/"));
+    window.__lovableEvents?.track?.("project.track_played", {
+      track_id: track.id,
+      is_track_page: isTrackPage,
+    });
     setTimeout(() => loadAndPlay(track), 0);
   };
 

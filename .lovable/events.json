@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "events": {
+    "project.track_clicked": {
+      "event_schema_version": 1,
+      "description": "Un visiteur clique sur un morceau dans le catalogue pour ouvrir sa page /titre/...",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "genre": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          },
+          "track_id": {
+            "type": "string"
+          },
+          "track_slug": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "track_id",
+          "track_slug",
+          "genre",
+          "source"
+        ],
+        "type": "object"
+      }
+    },
+    "project.track_played": {
+      "event_schema_version": 1,
+      "description": "Un visiteur lance la lecture d'un morceau depuis le lecteur ou une page /titre/...",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "additionalProperties": false,
+        "properties": {
+          "is_track_page": {
+            "type": "boolean"
+          },
+          "track_id": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "track_id",
+          "is_track_page"
+        ],
+        "type": "object"
+      }
+    }
+  }
+}

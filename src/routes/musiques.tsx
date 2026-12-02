@@ -128,11 +128,35 @@ function MusiquesPage() {
           return (
             <li key={t.id} className="py-2">
               {t.slug ? (
-                <Link to="/titre/$slug" params={{ slug: t.slug }} className="flex items-center gap-3">
+                <Link
+                  to="/titre/$slug"
+                  params={{ slug: t.slug }}
+                  onClick={() =>
+                    window.__lovableEvents?.track?.("project.track_clicked", {
+                      track_id: t.id,
+                      track_slug: t.slug ?? "",
+                      genre: t.genre ?? "",
+                      source: "musiques",
+                    })
+                  }
+                  className="flex items-center gap-3"
+                >
                   {inner}
                 </Link>
               ) : (
-                <Link to="/track/$trackId" params={{ trackId: t.id }} className="flex items-center gap-3">
+                <Link
+                  to="/track/$trackId"
+                  params={{ trackId: t.id }}
+                  onClick={() =>
+                    window.__lovableEvents?.track?.("project.track_clicked", {
+                      track_id: t.id,
+                      track_slug: "",
+                      genre: t.genre ?? "",
+                      source: "musiques",
+                    })
+                  }
+                  className="flex items-center gap-3"
+                >
                   {inner}
                 </Link>
               )}
