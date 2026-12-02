@@ -29,6 +29,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           cover_path?: string | null
           created_at?: string
@@ -67,6 +68,7 @@ export type Database = {
           id: string
           purchase_id: string
         }
+        ComputedFields: never
         Insert: {
           amount_ar: number
           artist_id: string
@@ -103,6 +105,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           bio: string
           created_at?: string
@@ -133,6 +136,7 @@ export type Database = {
           last_published_at: string | null
           last_track_id: string | null
         }
+        ComputedFields: never
         Insert: {
           id?: number
           last_published_at?: string | null
@@ -155,6 +159,7 @@ export type Database = {
           to_user: string
           type: string
         }
+        ComputedFields: never
         Insert: {
           call_id: string
           created_at?: string
@@ -186,6 +191,7 @@ export type Database = {
           user_id: string
           votes_count: number
         }
+        ComputedFields: never
         Insert: {
           caption?: string | null
           challenge_id: string
@@ -237,6 +243,7 @@ export type Database = {
           id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           entry_id: string
@@ -274,6 +281,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           cover_path?: string | null
           created_at?: string
@@ -310,6 +318,7 @@ export type Database = {
           created_at: string
           day: string
         }
+        ComputedFields: never
         Insert: {
           count?: number
           created_at?: string
@@ -336,6 +345,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           amount_ar: number
           created_at?: string
@@ -371,6 +381,7 @@ export type Database = {
           media_type: string
           viewed_at: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           media_id: string
@@ -393,6 +404,7 @@ export type Database = {
           message_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           emoji: string
@@ -429,6 +441,7 @@ export type Database = {
           reply_to: string | null
           sender_id: string
         }
+        ComputedFields: never
         Insert: {
           content: string
           created_at?: string
@@ -469,6 +482,7 @@ export type Database = {
           post_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           content: string
           created_at?: string
@@ -500,6 +514,7 @@ export type Database = {
           post_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -529,6 +544,7 @@ export type Database = {
           post_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -565,6 +581,7 @@ export type Database = {
           user_id: string
           views_count: number
         }
+        ComputedFields: never
         Insert: {
           comments_count?: number
           content?: string | null
@@ -615,6 +632,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           bio?: string | null
@@ -663,6 +681,7 @@ export type Database = {
           track_id: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           album_id?: string | null
           amount_ar: number
@@ -725,6 +744,7 @@ export type Database = {
           short_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -759,6 +779,7 @@ export type Database = {
           video_path: string
           views_count: number
         }
+        ComputedFields: never
         Insert: {
           caption?: string | null
           created_at?: string
@@ -793,6 +814,7 @@ export type Database = {
           media_type: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           caption?: string | null
           created_at?: string
@@ -822,6 +844,7 @@ export type Database = {
           short_id: string | null
           to_user: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           from_user: string
@@ -855,6 +878,7 @@ export type Database = {
           track_id: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           count?: number
           day: string
@@ -888,6 +912,7 @@ export type Database = {
           status: string
           track_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           daily_after?: number | null
@@ -937,6 +962,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           album_id?: string | null
           audio_path: string
@@ -988,6 +1014,7 @@ export type Database = {
           last_seen_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           last_seen_at?: string
           user_id: string
@@ -1005,6 +1032,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -1032,6 +1060,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           amount_ar: number
           created_at?: string
@@ -1072,6 +1101,7 @@ export type Database = {
           updated_at: string | null
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           avatar_url?: string | null
           bio?: string | null
@@ -1101,7 +1131,7 @@ export type Database = {
       approve_deposit: { Args: { _deposit_id: string }; Returns: Json }
       approve_purchase: { Args: { _purchase_id: string }; Returns: Json }
       approve_withdrawal: { Args: { _withdrawal_id: string }; Returns: Json }
-      get_today_visits: { Args: never; Returns: number }
+      get_today_visits: { Args: Record<PropertyKey, never>; Returns: number }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
@@ -1110,7 +1140,10 @@ export type Database = {
         Returns: boolean
       }
       increment_album_download: { Args: { _album_id: string }; Returns: number }
-      increment_daily_visit: { Args: never; Returns: number }
+      increment_daily_visit: {
+        Args: Record<PropertyKey, never>
+        Returns: number
+      }
       increment_short_view: { Args: { _short_id: string }; Returns: undefined }
       increment_track_play:
         | { Args: { _track_id: string }; Returns: undefined }
@@ -1123,9 +1156,18 @@ export type Database = {
         Args: { _challenge_id: string }
         Returns: undefined
       }
-      publish_daily_visits_recap: { Args: never; Returns: undefined }
-      publish_monthly_leaderboard: { Args: never; Returns: undefined }
-      publish_next_auto_clip: { Args: never; Returns: undefined }
+      publish_daily_visits_recap: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
+      publish_monthly_leaderboard: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
+      publish_next_auto_clip: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
       reject_purchase: { Args: { _purchase_id: string }; Returns: Json }
       reject_withdrawal: { Args: { _withdrawal_id: string }; Returns: Json }
       request_purchase: {
