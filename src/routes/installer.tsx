@@ -4,6 +4,7 @@ import { usePwaInstall } from "@/lib/pwa-install";
 import logoSquare from "@/assets/logo-square.png";
 
 const SITE = "https://fan-beat-stream.lovable.app";
+const APK_URL = "https://www.mediafire.com/file/e2z25t55nit2amt/Mascartube.apk/file";
 
 export const Route = createFileRoute("/installer")({
   component: InstallerPage,
@@ -84,6 +85,16 @@ function InstallerPage() {
           </div>
         )}
       </div>
+
+      <a
+        href={APK_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="mt-6 flex w-full items-center justify-center gap-2 rounded-full border border-primary/50 bg-primary/10 px-6 py-3 text-sm font-bold text-primary transition-transform active:scale-95"
+      >
+        <Smartphone className="h-5 w-5" />
+        Télécharger l'APK Android
+      </a>
 
       <div className="mt-10 grid grid-cols-2 gap-3">
         {FEATURES.map((f) => (
