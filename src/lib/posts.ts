@@ -2,6 +2,13 @@ import { publicProfiles } from "@/lib/public-profiles";
 import { supabase } from "@/integrations/supabase/client";
 import type { FeedPost } from "@/components/posts/SocialPostCard";
 
+// Les récaps visiteurs affichant « 0 visiteur » donnent une impression de site vide :
+// on les masque du feed d'accueil.
+function isEmptyVisitorRecap(content: string | null): boolean {
+  if (!content || !content.includes("RÉCAP VISITEURS")) return false;
+  return /:\s*0 visiteur/.test(content);
+}
+
 export async function fetchFeedPosts(limit = 50): Promise<FeedPost[]> {
   const { data: rows } = await supabase
     .from("posts")
@@ -15,6 +22,7 @@ export async function fetchFeedPosts(limit = 50): Promise<FeedPost[]> {
   const cutoff = Date.now() - 20 * 24 * 60 * 60 * 1000;
   const filteredRows = rows.filter((r) => {
     const isTextOnly = !r.media_path;
+    if (isEmptyVisitorRecap(r.content)) return false;
     if (!isTextOnly) return true;
     return new Date(r.created_at).getTime() >= cutoff;
   });

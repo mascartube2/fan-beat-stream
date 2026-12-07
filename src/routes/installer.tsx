@@ -29,7 +29,7 @@ export const Route = createFileRoute("/installer")({
 });
 
 const FEATURES = [
-  { icon: Music, title: "Musique gratuite", text: "Écoutez tous les artistes malgaches en streaming illimité." },
+  { icon: Music, title: "Musique gratuite", text: "Découvrez la nouvelle scène indépendante de Madagascar, en streaming gratuit." },
   { icon: Wifi, title: "Mode hors connexion", text: "Téléchargez vos morceaux et écoutez-les sans internet." },
   { icon: Users, title: "Communauté", text: "Suivez vos artistes, commentez, partagez et discutez." },
   { icon: Share2, title: "Partage facile", text: "Partagez vos morceaux préférés sur Facebook et WhatsApp." },
