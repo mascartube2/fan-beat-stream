@@ -206,6 +206,12 @@ function ProfilePage() {
           >
             <LogOut className="h-3.5 w-3.5" /> Sign out
           </button>
+          <Link
+            to="/confidentialite"
+            className="flex items-center gap-1.5 rounded-full border border-border px-4 py-2 text-xs font-bold"
+          >
+            <ShieldCheck className="h-3.5 w-3.5" /> Confidentialité
+          </Link>
         </div>
 
         <LibrarySection tracks={myTracks} onPlay={(t) => playTrack(toPlayable(t), queue)} />

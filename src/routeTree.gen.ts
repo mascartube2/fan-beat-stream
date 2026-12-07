@@ -17,6 +17,7 @@ import { Route as AuthRouteImport } from './routes/auth'
 import { Route as BecomeArtistRouteImport } from './routes/become-artist'
 import { Route as ChallengesRouteImport } from './routes/challenges'
 import { Route as ChatRouteImport } from './routes/chat'
+import { Route as ConfidentialiteRouteImport } from './routes/confidentialite'
 import { Route as DataSaverRouteImport } from './routes/data-saver'
 import { Route as DiscoverRouteImport } from './routes/discover'
 import { Route as DownloadsRouteImport } from './routes/downloads'
@@ -82,6 +83,11 @@ const ChallengesRoute = ChallengesRouteImport.update({
 const ChatRoute = ChatRouteImport.update({
   id: '/chat',
   path: '/chat',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ConfidentialiteRoute = ConfidentialiteRouteImport.update({
+  id: '/confidentialite',
+  path: '/confidentialite',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DataSaverRoute = DataSaverRouteImport.update({
@@ -227,6 +233,7 @@ export interface FileRoutesByFullPath {
   '/become-artist': typeof BecomeArtistRoute
   '/challenges': typeof ChallengesRoute
   '/chat': typeof ChatRoute
+  '/confidentialite': typeof ConfidentialiteRoute
   '/data-saver': typeof DataSaverRoute
   '/discover': typeof DiscoverRoute
   '/downloads': typeof DownloadsRoute
@@ -263,6 +270,7 @@ export interface FileRoutesByTo {
   '/become-artist': typeof BecomeArtistRoute
   '/challenges': typeof ChallengesRoute
   '/chat': typeof ChatRoute
+  '/confidentialite': typeof ConfidentialiteRoute
   '/data-saver': typeof DataSaverRoute
   '/discover': typeof DiscoverRoute
   '/downloads': typeof DownloadsRoute
@@ -300,6 +308,7 @@ export interface FileRoutesById {
   '/become-artist': typeof BecomeArtistRoute
   '/challenges': typeof ChallengesRoute
   '/chat': typeof ChatRoute
+  '/confidentialite': typeof ConfidentialiteRoute
   '/data-saver': typeof DataSaverRoute
   '/discover': typeof DiscoverRoute
   '/downloads': typeof DownloadsRoute
@@ -338,6 +347,7 @@ export interface FileRouteTypes {
     | '/become-artist'
     | '/challenges'
     | '/chat'
+    | '/confidentialite'
     | '/data-saver'
     | '/discover'
     | '/downloads'
@@ -374,6 +384,7 @@ export interface FileRouteTypes {
     | '/become-artist'
     | '/challenges'
     | '/chat'
+    | '/confidentialite'
     | '/data-saver'
     | '/discover'
     | '/downloads'
@@ -410,6 +421,7 @@ export interface FileRouteTypes {
     | '/become-artist'
     | '/challenges'
     | '/chat'
+    | '/confidentialite'
     | '/data-saver'
     | '/discover'
     | '/downloads'
@@ -447,6 +459,7 @@ export interface RootRouteChildren {
   BecomeArtistRoute: typeof BecomeArtistRoute
   ChallengesRoute: typeof ChallengesRoute
   ChatRoute: typeof ChatRoute
+  ConfidentialiteRoute: typeof ConfidentialiteRoute
   DataSaverRoute: typeof DataSaverRoute
   DiscoverRoute: typeof DiscoverRoute
   DownloadsRoute: typeof DownloadsRoute
@@ -530,6 +543,13 @@ declare module '@tanstack/react-router' {
       path: '/chat'
       fullPath: '/chat'
       preLoaderRoute: typeof ChatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/confidentialite': {
+      id: '/confidentialite'
+      path: '/confidentialite'
+      fullPath: '/confidentialite'
+      preLoaderRoute: typeof ConfidentialiteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/data-saver': {
@@ -737,6 +757,7 @@ const rootRouteChildren: RootRouteChildren = {
   BecomeArtistRoute: BecomeArtistRoute,
   ChallengesRoute: ChallengesRoute,
   ChatRoute: ChatRoute,
+  ConfidentialiteRoute: ConfidentialiteRoute,
   DataSaverRoute: DataSaverRoute,
   DiscoverRoute: DiscoverRoute,
   DownloadsRoute: DownloadsRoute,

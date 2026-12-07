@@ -1,4 +1,4 @@
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/components/auth/AuthContext";
@@ -150,6 +150,10 @@ function AuthPage() {
         >
           {mode === "signin" ? "No account yet? Sign up" : "Already have an account? Sign in"}
         </button>
+        <p className="mt-4 text-center text-[11px] text-muted-foreground">
+          En continuant, vous acceptez notre{" "}
+          <Link to="/confidentialite" className="text-primary underline">politique de confidentialité et de sécurité</Link>.
+        </p>
       </div>
     </div>
   );
