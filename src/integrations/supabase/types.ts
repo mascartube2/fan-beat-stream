@@ -953,6 +953,7 @@ export type Database = {
           genre: string | null
           id: string
           is_for_sale: boolean
+          is_published: boolean
           plays: number
           preview_duration_seconds: number | null
           preview_path: string | null
@@ -972,6 +973,7 @@ export type Database = {
           genre?: string | null
           id?: string
           is_for_sale?: boolean
+          is_published?: boolean
           plays?: number
           preview_duration_seconds?: number | null
           preview_path?: string | null
@@ -990,6 +992,7 @@ export type Database = {
           genre?: string | null
           id?: string
           is_for_sale?: boolean
+          is_published?: boolean
           plays?: number
           preview_duration_seconds?: number | null
           preview_path?: string | null
